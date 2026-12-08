@@ -126,39 +126,39 @@ Skill: `nova-stran-ali-komponenta`. Vse spremembe kode so v
   `react-hooks/set-state-in-effect`), ponastavi ga v upravljalniku dogodka, ki sproži ponovno nalaganje.
   Razlog: odstopanje od plana 4.1 pri F2 – da ga agent pri naslednjih komponentah upošteva že v načrtu.
   - Datoteke: `.claude/skills/nova-stran-ali-komponenta/SKILL.md`
-- [ ] **D5** Commit (s potrditvijo): `docs: posodobljena dokumentacija za US-14`.
+- [x] **D5** Commit (s potrditvijo): `docs: posodobljena dokumentacija za US-14`.
 
 ## 4. Preverjanje in oddaja
 
-- [ ] **V1** Ročni preizkus na lokalni bazi (`docker compose up --build` – s potrditvijo uporabnika):
-  - [ ] administrator izbere vsak status in »Vsi statusi« – prikazani so pravi zahtevki
+- [x] **V1** Ročni preizkus na lokalni bazi (`docker compose up --build` – s potrditvijo uporabnika):
+  - [x] administrator izbere vsak status in »Vsi statusi« – prikazani so pravi zahtevki
     (primerjava enuma s parametrom deluje na pravi bazi)
-  - [ ] status brez zahtevkov prikaže »Ni zahtevkov s statusom …«, filter ostane
-  - [ ] stranka: `GET /api/requests?status=NEW` vrne samo njene zahtevke; `?status=new` vrne `400`
-  - [ ] prikaz filtra preverjen s Playwright MCP na `http://localhost:5173` (posnetek zaslona);
+  - [x] status brez zahtevkov prikaže »Ni zahtevkov s statusom …«, filter ostane
+  - [x] stranka: `GET /api/requests?status=NEW` vrne samo njene zahtevke; `?status=new` vrne `400`
+  - [x] prikaz filtra preverjen s Playwright MCP na `http://localhost:5173` (posnetek zaslona);
     stranka in serviser filtra ne vidita
-- [ ] **V2** Ponovno zaženi preverjanja iz B4 in F7 (obvezno pred PR-jem po `AGENTS.md`).
-- [ ] **V3** `git push -u origin us-14-filtriranje-po-statusu` in PR (s potrditvijo):
+- [x] **V2** Ponovno zaženi preverjanja iz B4 in F7 (obvezno pred PR-jem po `AGENTS.md`).
+- [x] **V3** `git push -u origin us-14-filtriranje-po-statusu` in PR (s potrditvijo):
   - repozitorij **`DomenDrovenik/riris`** (fork, ne originalni projekt) – head
     `us-14-filtriranje-po-statusu`, base `main`; pri `gh pr create` podaj `--repo DomenDrovenik/riris
     --base main`, da PR ne gre v upstream
   - opis PR-ja vsebuje razdelek **»Agentno programiranje«**:
-    - [ ] orodje in model (npr. Claude Code v VS Code, model Claude Opus 5.5)
-    - [ ] kako sta bila uporabljena skilla `nova-api-tocka` (backend, B1–B3) in
+    - [x] orodje in model (npr. Claude Code v VS Code, model Claude Opus 5.5)
+    - [x] kako sta bila uporabljena skilla `nova-api-tocka` (backend, B1–B3) in
       `nova-stran-ali-komponenta` (frontend, F1–F6); `nov-adr` ni bil potreben
-    - [ ] seznam posegov uporabnika – **kaj** je uporabnik popravil ali odločil in **zakaj**
+    - [x] seznam posegov uporabnika – **kaj** je uporabnik popravil ali odločil in **zakaj**
       (npr. dodane zamenjave v `AGENTS.md`, ohranjen »in se drži kriterijev«, repozitorij za PR,
       zahtevan pregled osnutka opisa PR-ja); seznam se dopolni z vsemi posegi med implementacijo
-    - [ ] spremembe `AGENTS.md` in razlog zanje:
+    - [x] spremembe `AGENTS.md` in razlog zanje:
       - pravilo največ 150 vrstic in sprememb z zamenjavo 1 : 1 – agent ga je doslej poznal le iz plana 001;
       - PR v fork `DomenDrovenik/riris` z base `main` – v načrtu je manjkalo, PR bi lahko šel v upstream;
       - specifikacijski tok `docs/specs/NNN-ime/` (`spec.md` → `plan.md` → `tasks.md`, zgled `001`) –
         da ga agent uporabi tudi pri naslednjih funkcionalnostih;
       - tabela API-ja (`?status=`) in `allowedStatuses` med podvojenimi enumi – posledica te funkcionalnosti
-    - [ ] sprememba skilla `nova-stran-ali-komponenta` (D4) in razlog: novo pravilo 8 o
+    - [x] sprememba skilla `nova-stran-ali-komponenta` (D4) in razlog: novo pravilo 8 o
       `react-hooks/set-state-in-effect` – lint je pri F2 zavrnil `setLoading(true)` v `useEffect`,
       načrt je bil zato popravljen; pravilo prepreči isto napako pri naslednjih komponentah
-  - [ ] **osnutek opisa PR-ja pokaži uporabniku in počakaj na potrditev, preden odpreš PR**
+  - [x] **osnutek opisa PR-ja pokaži uporabniku in počakaj na potrditev, preden odpreš PR**
   - CI na PR-ju mora biti zelen; merge naredi uporabnik.
 
 ## Pokritost zahtev
