@@ -9,7 +9,8 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 *.tmp
-*.tempcoverage/
+*.temp
+coverage/
 
 # Claude Code – osebne nastavitve (ne commitaj)
 .claude/settings.local.json
