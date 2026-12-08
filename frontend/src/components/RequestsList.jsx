@@ -3,24 +3,39 @@ import { useNavigate } from "react-router-dom";
 import "../styles/CustomerRequests.css";
 import { API_URL } from "../config";
 
+// Usklajeno z enumom request_status v db/init.sql in allowedStatuses v backendu.
+const statusOptions = ["NEW", "ASSIGNED", "IN_PROGRESS", "RESOLVED", "CLOSED"];
+
 function RequestsList({ role }) {
   const navigate = useNavigate();
 
   const [requests, setRequests] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  // "" pomeni »Vsi statusi« (brez filtra).
+  const [statusFilter, setStatusFilter] = useState("");
 
   useEffect(() => {
+    // Ob hitri menjavi filtra prezre odgovor prejšnjega (zastarelega) klica.
+    let ignore = false;
+
     const fetchRequests = async () => {
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch(`${API_URL}/api/requests`, {
+        const query = statusFilter
+          ? `?status=${encodeURIComponent(statusFilter)}`
+          : "";
+        const response = await fetch(`${API_URL}/api/requests${query}`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
         });
 
         const data = await response.json();
+
+        if (ignore) {
+          return;
+        }
 
         if (!response.ok) {
           setError(data.message || "Napaka pri pridobivanju zahtevkov.");
@@ -29,23 +44,31 @@ function RequestsList({ role }) {
 
         setRequests(data.requests);
       } catch (error) {
+        if (ignore) {
+          return;
+        }
+
         console.error(error);
         setError("Napaka pri povezavi s strežnikom.");
       } finally {
-        setLoading(false);
+        if (!ignore) {
+          setLoading(false);
+        }
       }
     };
 
     fetchRequests();
-  }, []);
 
-  if (loading) {
-    return <p>Nalaganje zahtevkov...</p>;
-  }
+    return () => {
+      ignore = true;
+    };
+  }, [statusFilter]);
 
-  if (error) {
-    return <p className="requests-error">{error}</p>;
-  }
+  const handleStatusFilterChange = (event) => {
+    setStatusFilter(event.target.value);
+    setLoading(true);
+    setError("");
+  };
 
   let title = "";
 
@@ -70,10 +93,37 @@ function RequestsList({ role }) {
             + Nov zahtevek
           </button>
         )}
+
+        {role === "ADMIN" && (
+          <div className="status-filter">
+            <label htmlFor="status-filter">Status</label>
+            <select
+              id="status-filter"
+              value={statusFilter}
+              onChange={handleStatusFilterChange}
+            >
+              <option value="">Vsi statusi</option>
+              {statusOptions.map((status) => (
+                <option key={status} value={status}>
+                  {status}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
 
-      {requests.length === 0 ? (
-        <p className="empty-message">Ni servisnih zahtevkov za prikaz.</p>
+      {/* Glava ostane vidna med nalaganjem in ob napaki (filter mora biti vedno na voljo). */}
+      {loading && <p>Nalaganje zahtevkov...</p>}
+
+      {!loading && error && <p className="requests-error">{error}</p>}
+
+      {!loading && !error && (requests.length === 0 ? (
+        <p className="empty-message">
+          {statusFilter
+            ? `Ni zahtevkov s statusom ${statusFilter}.`
+            : "Ni servisnih zahtevkov za prikaz."}
+        </p>
       ) : (
         <div className="requests-list">
           {requests.map((request) => (
@@ -107,7 +157,7 @@ function RequestsList({ role }) {
             </div>
           ))}
         </div>
-      )}
+      ))}
     </div>
   );
 }

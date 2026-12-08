@@ -49,7 +49,7 @@ vsi testi v `backend/tests/requests.test.js` v novem `describe("filtriranje po s
     - [x] obstoječi test »stranka dobi samo svoje zahtevke« uspe brez sprememb
 
 - [x] **B4** Preverjanje backenda: `cd backend && npm run lint && npm test` – vse zeleno.
-- [ ] **B5** Commit (s potrditvijo): `feat: filtriranje zahtevkov po statusu v API-ju (US-14)`.
+- [x] **B5** Commit (s potrditvijo): `feat: filtriranje zahtevkov po statusu v API-ju (US-14)`.
 
 ## 2. Frontend
 
@@ -57,50 +57,50 @@ Skill: `nova-stran-ali-komponenta`. Vse spremembe kode so v
 `frontend/src/components/RequestsList.jsx`, testi v `frontend/src/test/RequestsList.test.jsx`
 (dopolnitev obstoječe datoteke), izbira z `userEvent.selectOptions`.
 
-- [ ] **F1** Glava strani (`requests-header`) se izriše vedno; nalaganje, napaka, prazen seznam
+- [x] **F1** Glava strani (`requests-header`) se izriše vedno; nalaganje, napaka, prazen seznam
   in seznam se prikažejo pod njo (plan 4.1, točka 4; Z11, Z12).
   - Datoteke: `RequestsList.jsx`
   - Testi:
-    - [ ] obstoječi test za stranko (naslov, zahtevek, `NEW`, gumb »+ Nov zahtevek«) uspe brez sprememb
+    - [x] obstoječi test za stranko (naslov, zahtevek, `NEW`, gumb »+ Nov zahtevek«) uspe brez sprememb
 
-- [ ] **F2** Stanje `statusFilter` (`""`), `useEffect` z odvisnostjo `[statusFilter]`,
+- [x] **F2** Stanje `statusFilter` (`""`), `useEffect` z odvisnostjo `[statusFilter]`,
   `setLoading(true)` / `setError("")` ob vsakem nalaganju, URL z
   `?status=${encodeURIComponent(statusFilter)}` samo ob nastavljenem filtru, zastavica `ignore`
   v čiščenju učinka (plan 4.1, točka 3; Z8, Z9).
   - Datoteke: `RequestsList.jsx`
   - Testi: pokrita s testi F3
 
-- [ ] **F3** Konstanta `statusOptions` in izbirni seznam »Status« (`<label htmlFor="status-filter">`,
+- [x] **F3** Konstanta `statusOptions` in izbirni seznam »Status« (`<label htmlFor="status-filter">`,
   možnost »Vsi statusi« z vrednostjo `""`) samo za `role === "ADMIN"` (plan 4.1, točki 1 in 5; Z7, Z8, Z9, Z11).
   - Datoteke: `RequestsList.jsx`
   - Testi:
-    - [ ] administrator vidi »Vsi zahtevki« in izbirni seznam »Status« s 6 možnostmi, privzeto
+    - [x] administrator vidi »Vsi zahtevki« in izbirni seznam »Status« s 6 možnostmi, privzeto
       »Vsi statusi«; prvi klic `fetch` gre na `.../api/requests` brez parametra
-    - [ ] stranka in serviser izbirnega seznama ne vidita (`queryByLabelText("Status")` je `null`)
-    - [ ] izbira `ASSIGNED` → 2. klic `fetch` na `.../api/requests?status=ASSIGNED` z
+    - [x] stranka in serviser izbirnega seznama ne vidita (`queryByLabelText("Status")` je `null`)
+    - [x] izbira `ASSIGNED` → 2. klic `fetch` na `.../api/requests?status=ASSIGNED` z
       `Authorization: Bearer <žeton>`, prikazan je samo vrnjen zahtevek
-    - [ ] nato izbira »Vsi statusi« → 3. klic na `.../api/requests` brez parametra, ponovno
+    - [x] nato izbira »Vsi statusi« → 3. klic na `.../api/requests` brez parametra, ponovno
       prikazani vsi zahtevki
 
-- [ ] **F4** Sporočilo za prazen rezultat: ob filtru `` `Ni zahtevkov s statusom ${statusFilter}.` ``,
+- [x] **F4** Sporočilo za prazen rezultat: ob filtru `` `Ni zahtevkov s statusom ${statusFilter}.` ``,
   sicer obstoječe »Ni servisnih zahtevkov za prikaz.« (plan 4.1, točka 6; Z10).
   - Datoteke: `RequestsList.jsx`
   - Testi:
-    - [ ] izbira `CLOSED` s praznim odgovorom → »Ni zahtevkov s statusom CLOSED.«, izbirni seznam
+    - [x] izbira `CLOSED` s praznim odgovorom → »Ni zahtevkov s statusom CLOSED.«, izbirni seznam
       je še vedno prikazan
 
-- [ ] **F5** Napaka pri filtriranju prikaže sporočilo z backenda, filter ostane na voljo (plan 4.1, točka 3; Z12).
+- [x] **F5** Napaka pri filtriranju prikaže sporočilo z backenda, filter ostane na voljo (plan 4.1, točka 3; Z12).
   - Datoteke: `RequestsList.jsx`
   - Testi:
-    - [ ] 2. klic vrne `jsonResponse({ message: "Neveljaven status." }, false)` → prikazano
+    - [x] 2. klic vrne `jsonResponse({ message: "Neveljaven status." }, false)` → prikazano
       sporočilo, izbirni seznam ostane
 
-- [ ] **F6** Stil `.status-filter` (oznaka in `select` v vrstici, razmik `8px`, pisava `16px`,
+- [x] **F6** Stil `.status-filter` (oznaka in `select` v vrstici, razmik `8px`, pisava `16px`,
   obroba `#777`) (plan 4.2).
   - Datoteke: `frontend/src/styles/CustomerRequests.css`
   - Testi: brez – preveri se v V1 (Playwright)
 
-- [ ] **F7** Preverjanje frontenda: `cd frontend && npm run lint && npm test && npm run build` – vse zeleno.
+- [x] **F7** Preverjanje frontenda: `cd frontend && npm run lint && npm test && npm run build` – vse zeleno.
 - [ ] **F8** Commit (s potrditvijo): `feat: filter po statusu na seznamu zahtevkov za administratorja (US-14)`.
 
 ## 3. Dokumentacija
