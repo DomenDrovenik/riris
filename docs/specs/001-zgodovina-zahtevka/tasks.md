@@ -147,7 +147,7 @@ Skill: `nova-stran-ali-komponenta`.
   - [x] prikaz na `/requests/:id` preverjen s Playwright MCP (posnetek zaslona)
   - [x] stranka nima dostopa do tujega zahtevka (`404`)
 - [x] **V2** Ponovno zaženi preverjanja iz B6 in F6 (obvezno pred PR-jem po `AGENTS.md`).
-- [ ] **V3** `git push -u origin us-15-zgodovina-zahtevka` in PR (s potrditvijo):
+- [x] **V3** `git push -u origin us-15-zgodovina-zahtevka` in PR (s potrditvijo):
   - repozitorij **`DomenDrovenik/riris`** (fork, ne originalni projekt) – head
     `us-15-zgodovina-zahtevka`, base `main`; pri `gh pr create` podaj `--repo DomenDrovenik/riris
     --base main`, da PR ne gre v upstream
