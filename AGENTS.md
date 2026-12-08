@@ -1,7 +1,7 @@
 # AGENTS.md – ServisDesk
 
-Navodila za AI agente. ServisDesk je spletna aplikacija za prijavo in obravnavo servisnih zahtevkov
-za gospodinjske aparate. Vloge: `CUSTOMER` (stranka), `TECHNICIAN` (serviser), `ADMIN`. Potek: `NEW → ASSIGNED → IN_PROGRESS → RESOLVED → CLOSED`.
+Navodila za AI agente – **največ 150 vrstic**: spreminjaj z zamenjavo obstoječih vrstic, novih ne dodajaj.
+ServisDesk: servisni zahtevki za gospodinjske aparate. Vloge: `CUSTOMER` (stranka), `TECHNICIAN` (serviser), `ADMIN`. Potek: `NEW → ASSIGNED → IN_PROGRESS → RESOLVED → CLOSED`.
 
 ## Ukazi
 
@@ -56,7 +56,7 @@ db/init.sql             shema baze (enumi, tabele users, service_requests, servi
 |---|---|---|
 | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` | javno (`me`: prijavljen) | račun, prijava, trenutni uporabnik |
 | `POST /api/requests` | CUSTOMER | nov zahtevek (vsa polja obvezna) |
-| `GET /api/requests`, `.../:id`, `.../:id/history` | vse vloge | stranka svoje, serviser dodeljene, admin vse (sicer 404); zgodovina od najstarejšega |
+| `GET /api/requests[?status=]`, `.../:id`, `.../:id/history` | vse vloge | stranka svoje, serviser dodeljene, admin vse (sicer 404); neveljaven `status` → 400; zgodovina od najstarejšega |
 | `PATCH /api/requests/:id/assign` | ADMIN | dodeli serviserja → `ASSIGNED` (+ neobvezen komentar) |
 | `PATCH /api/requests/:id/status` | TECHNICIAN, ADMIN | sprememba statusa (+ komentar) |
 | `GET /api/users/technicians` | ADMIN | seznam serviserjev |
@@ -71,13 +71,13 @@ Ustvarjanje, dodelitev in vsaka sprememba statusa zapišejo vnos v `service_hist
 na backendu **in** v `RequestDetails.jsx` (prikaz gumbov) – ob spremembi posodobi oboje in teste.
 
 **Podvojeni enumi:** vrste aparatov, statusi in vloge so v `db/init.sql`, `routes/request.js`
-(`allowedApplianceTypes`, prehodi) in frontendu (`NewRequest.jsx`, `RequestDetails.jsx`,
+(`allowedApplianceTypes`, `allowedStatuses`, prehodi) in frontendu (`NewRequest.jsx`, `RequestDetails.jsx`,
 `RequestsList.jsx`, `RequestHistory.jsx` – oznake vlog). Novo vrednost dodaj povsod.
 
 ## Dokumentacija – kdaj jo prebrati
 
-- `docs/05-uporabniske-zgodbe.md` – uporabniške zgodbe US-01 … US-15 z acceptance kriteriji.
-  **Preberi pred implementacijo nove funkcionalnosti** in se drži kriterijev zgodbe.
+- `docs/05-uporabniske-zgodbe.md` – US-01 … US-15 z acceptance kriteriji. **Preberi pred novo funkcionalnostjo** in se drži kriterijev.
+- Nova funkcionalnost po specifikacijskem toku v `docs/specs/NNN-ime/`: `spec.md` → `plan.md` → `tasks.md` (zgled: `001`).
 - `docs/07-pregled-projekta.md` – kaj je že implementirano in kaj manjka. Preberi na začetku dela.
 - `docs/02-funkcionalnosti-in-obseg.md` – MVP in out of scope. Preberi, ko obseg ni jasen.
 - `docs/03-podatkovni-model.md` – entitete in povezave. Preberi pred spremembo baze ali API-ja.
@@ -113,7 +113,7 @@ na backendu **in** v `RequestDetails.jsx` (prikaz gumbov) – ob spremembi posod
 - **Nikoli ne delaj neposredno na `main`.** Pred začetkom: `git checkout main && git pull`,
   nato nova veja `us-XX-kratek-opis` (funkcionalnost) ali `fix/`, `docs/`, `ci/`, `test/...`.
 - Commiti po Conventional Commits v slovenščini (`feat: dodan ...`, `fix:`, `docs:`, `test:`, `ci:`).
-- Ko lint in testi uspejo (in uporabnik potrdi): `git push -u origin <veja>` in odpri PR v `main`.
+- Ko lint in testi uspejo (in uporabnik potrdi): `git push -u origin <veja>`, PR v `DomenDrovenik/riris` (fork, ne original), base `main`.
 - Na `main` gre koda samo prek PR-ja z zelenim CI. Merge naredi uporabnik (sproži deploy v produkcijo).
 
 ## Pred oddajo sprememb (obvezno)

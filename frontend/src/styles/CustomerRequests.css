@@ -29,6 +29,22 @@
   background-color: #f2f2f2;
 }
 
+.status-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #333;
+}
+
+.status-filter select {
+  padding: 8px 12px;
+  background-color: white;
+  border: 1px solid #777;
+  font-size: 16px;
+  cursor: pointer;
+}
+
 .requests-list {
   display: flex;
   flex-direction: column;
