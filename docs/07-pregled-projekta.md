@@ -28,6 +28,7 @@ Glavni potek obravnave zahtevka (`NEW → ASSIGNED → IN_PROGRESS → RESOLVED 
 | US-07 – Dodelitev zahtevka serviserju | ✅ | Dodelitev deluje |
 | US-10 – Dodajanje komentarjev | ✅ | Komentar se shrani z uporabnikom in časom|
 | US-12 – Označitev zahtevka kot rešenega | ✅ | Pravila (samo dodeljeni serviser, samo iz `IN_PROGRESS`, obvezen komentar) delujejo |
+| US-15 – Pregled zgodovine servisnega zahtevka | ✅ | Ustvarjanje, dodelitev in spremembe statusa se beležijo (prejšnji/novi status, komentar, uporabnik, čas); `GET /api/requests/:id/history` in prikaz na strani zahtevka. Zahtevki pred spremembo nimajo vnosa `NEW` (specifikacija `docs/specs/001-zgodovina-zahtevka/`). |
 
 ## Zaključek
 

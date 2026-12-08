@@ -1,0 +1,48 @@
+/* Selektorji z dvema razredoma, da prevladajo nad .history-section p iz RequestDetails.css. */
+.request-history .history-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.request-history .history-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.request-history .history-item:first-child {
+  padding-top: 0;
+}
+
+.request-history .history-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.request-history .history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 14px;
+  color: #777;
+}
+
+.request-history .history-status {
+  margin-top: 4px;
+  font-weight: 600;
+  color: #333;
+}
+
+.request-history .history-comment {
+  margin-top: 4px;
+  font-style: italic;
+  color: #444;
+}
+
+.request-history .history-message {
+  color: #555;
+}
+
+.request-history .history-error {
+  color: #b00020;
+}
