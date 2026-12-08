@@ -2,7 +2,7 @@
 
 **Uporabniška zgodba:** US-14 (`docs/05-uporabniske-zgodbe.md`)
 **Vloga:** administrator (`ADMIN`)
-**Status:** osnutek za pregled
+**Status:** implementirano
 
 ## Uporabniška zgodba
 

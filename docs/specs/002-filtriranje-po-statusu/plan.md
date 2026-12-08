@@ -3,7 +3,7 @@
 **Specifikacija:** [`spec.md`](spec.md) (zahteve Z1–Z12, sprejemni kriteriji 1–7)
 **Uporabniška zgodba:** US-14
 **Veja:** `us-14-filtriranje-po-statusu`
-**Status:** osnutek za pregled
+**Status:** implementirano
 
 ## 1. Povzetek
 
@@ -32,7 +32,7 @@ Shema baze, novi paketi in nove poti v `App.jsx` niso potrebni.
 | `frontend/src/components/RequestsList.jsx` | stanje `statusFilter`, izbirni seznam za ADMIN, ponovno nalaganje, sporočilo za prazen rezultat, glava strani vedno vidna |
 | `frontend/src/styles/CustomerRequests.css` | stil izbirnega seznama (obstoječa datoteka, ki jo uvaža `RequestsList.jsx`) |
 | `frontend/src/test/RequestsList.test.jsx` | novi testi filtra (dopolnitev obstoječe datoteke) |
-| `AGENTS.md` | 6 obstoječih vrstic zamenjanih 1 : 1 (meja 150 vrstic, tabela API-ja, podvojeni enumi, specifikacijski tok, repozitorij za PR) – ostane pri 150 vrsticah, glej 6.1 |
+| `AGENTS.md` | 7 obstoječih vrstic zamenjanih 1 : 1 (meja 150 vrstic, tabela API-ja, podvojeni enumi, specifikacijski tok, repozitorij za PR) – ostane pri 150 vrsticah, glej 6.1 |
 | `docs/07-pregled-projekta.md` | nova vrstica US-14, popravljen zaključek |
 | `docs/specs/002-filtriranje-po-statusu/spec.md` | status → »implementirano« pred odprtjem PR-ja (del istega PR-ja) |
 
@@ -130,7 +130,9 @@ zahtevke« (`WHERE customer_id = $1`, `[customer.id]`) ostane veljaven brez spre
    `const statusOptions = ["NEW", "ASSIGNED", "IN_PROGRESS", "RESOLVED", "CLOSED"];`
 2. **Novo stanje** `statusFilter` (`""` = »Vsi statusi«).
 3. **Nalaganje** – `useEffect` z odvisnostjo `[statusFilter]`:
-   - na začetku `setLoading(true)` in `setError("")`;
+   - `setLoading(true)` in `setError("")` se izvedeta v upravljalniku spremembe izbire
+     (`handleStatusFilterChange`), ne v telesu učinka – pravilo `react-hooks/set-state-in-effect`
+     (`eslint-plugin-react-hooks` 7) prepoveduje sinhroni `setState` v `useEffect`;
    - URL: `` `${API_URL}/api/requests` `` + (`statusFilter` ? `` `?status=${encodeURIComponent(statusFilter)}` `` : `""`) (Z8, Z9);
    - zaščita pred tekmo odgovorov: lokalna spremenljivka `let ignore = false`, ki jo čiščenje
      učinka nastavi na `true`; `setRequests` / `setError` / `setLoading` se izvedejo samo, če
@@ -227,7 +229,7 @@ nalaganjem ne zmoti).
 
 `AGENTS.md` ima 150 vrstic (meja). Ne dodajamo novih vrstic ali razdelkov: vsaka sprememba
 zamenja obstoječe vrstice 1 : 1 (enako število vrstic prej in potem), zato število ostane **točno 150**.
-Sprememb je pet (skupaj 6 vrstic); prve tri dopolnijo navodila s pravili, ki jih agent doslej ni
+Sprememb je pet (skupaj 7 vrstic); prve tri dopolnijo navodila s pravili, ki jih agent doslej ni
 našel v `AGENTS.md`, zadnji dve sledita iz te funkcionalnosti.
 
 **Vrstici 3–4 (uvod) – pravilo o meji 150 vrstic** – 2 → 2. Agent je pravilo doslej poznal le iz

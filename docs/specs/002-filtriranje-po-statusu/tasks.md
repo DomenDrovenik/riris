@@ -64,7 +64,7 @@ Skill: `nova-stran-ali-komponenta`. Vse spremembe kode so v
     - [x] obstoječi test za stranko (naslov, zahtevek, `NEW`, gumb »+ Nov zahtevek«) uspe brez sprememb
 
 - [x] **F2** Stanje `statusFilter` (`""`), `useEffect` z odvisnostjo `[statusFilter]`,
-  `setLoading(true)` / `setError("")` ob vsakem nalaganju, URL z
+  `setLoading(true)` / `setError("")` ob vsaki spremembi izbire (v upravljalniku, ne v učinku), URL z
   `?status=${encodeURIComponent(statusFilter)}` samo ob nastavljenem filtru, zastavica `ignore`
   v čiščenju učinka (plan 4.1, točka 3; Z8, Z9).
   - Datoteke: `RequestsList.jsx`
@@ -101,27 +101,32 @@ Skill: `nova-stran-ali-komponenta`. Vse spremembe kode so v
   - Testi: brez – preveri se v V1 (Playwright)
 
 - [x] **F7** Preverjanje frontenda: `cd frontend && npm run lint && npm test && npm run build` – vse zeleno.
-- [ ] **F8** Commit (s potrditvijo): `feat: filter po statusu na seznamu zahtevkov za administratorja (US-14)`.
+- [x] **F8** Commit (s potrditvijo): `feat: filter po statusu na seznamu zahtevkov za administratorja (US-14)`.
 
 ## 3. Dokumentacija
 
-- [ ] **D1** `AGENTS.md` – pet zamenjav 1 : 1 iz plana 6.1 (skupaj 6 vrstic), brez novih vrstic:
-  - [ ] vrstici 3–4 (uvod): pravilo »največ 150 vrstic, spreminjaj z zamenjavo obstoječih vrstic«;
+- [x] **D1** `AGENTS.md` – pet zamenjav 1 : 1 iz plana 6.1 (skupaj 7 vrstic), brez novih vrstic:
+  - [x] vrstici 3–4 (uvod): pravilo »največ 150 vrstic, spreminjaj z zamenjavo obstoječih vrstic«;
     potek statusov ostane v celoti
-  - [ ] vrstica 59 (tabela API-ja): `GET /api/requests[?status=]` in »neveljaven `status` → 400«
-  - [ ] vrstica 74 (podvojeni enumi): dodan `allowedStatuses`
-  - [ ] vrstici 79–80 (Dokumentacija): zgoščen opis uporabniških zgodb (»Preberi pred novo
+  - [x] vrstica 59 (tabela API-ja): `GET /api/requests[?status=]` in »neveljaven `status` → 400«
+  - [x] vrstica 74 (podvojeni enumi): dodan `allowedStatuses`
+  - [x] vrstici 79–80 (Dokumentacija): zgoščen opis uporabniških zgodb (»Preberi pred novo
     funkcionalnostjo in se drži kriterijev.«) in specifikacijski tok `docs/specs/NNN-ime/`
     (`spec.md` → `plan.md` → `tasks.md`, zgled `001`)
-  - [ ] vrstica 116 (Git potek dela): PR v `DomenDrovenik/riris` (fork, ne original), base `main`
+  - [x] vrstica 116 (Git potek dela): PR v `DomenDrovenik/riris` (fork, ne original), base `main`
   - Datoteke: `AGENTS.md`
   - Preverjanje: `wc -l AGENTS.md` vrne točno `150`; ob pregledu diffa se ni izgubilo nobeno pravilo
-- [ ] **D2** `docs/07-pregled-projekta.md` – nova vrstica US-14 za US-12; v zaključku odstrani
+- [x] **D2** `docs/07-pregled-projekta.md` – nova vrstica US-14 za US-12; v zaključku odstrani
   »filtriranje po statusu« s seznama neimplementiranih funkcionalnosti (plan 6.2).
-- [ ] **D3** Status implementacije – nastavi **pred** PR-jem, da je del istega PR-ja.
+- [x] **D3** Status implementacije – nastavi **pred** PR-jem, da je del istega PR-ja.
   - Datoteke: `docs/specs/002-filtriranje-po-statusu/spec.md` (`**Status:** implementirano`),
     `plan.md` (`**Status:** implementirano`)
-- [ ] **D4** Commit (s potrditvijo): `docs: posodobljena dokumentacija za US-14`.
+- [x] **D4** Skill `nova-stran-ali-komponenta` – v razdelek »Pravila« dodano pravilo 8: stanja
+  (`loading`, `error`) ne nastavljaj sinhrono na začetku `useEffect` (ESLint
+  `react-hooks/set-state-in-effect`), ponastavi ga v upravljalniku dogodka, ki sproži ponovno nalaganje.
+  Razlog: odstopanje od plana 4.1 pri F2 – da ga agent pri naslednjih komponentah upošteva že v načrtu.
+  - Datoteke: `.claude/skills/nova-stran-ali-komponenta/SKILL.md`
+- [ ] **D5** Commit (s potrditvijo): `docs: posodobljena dokumentacija za US-14`.
 
 ## 4. Preverjanje in oddaja
 
@@ -150,6 +155,9 @@ Skill: `nova-stran-ali-komponenta`. Vse spremembe kode so v
       - specifikacijski tok `docs/specs/NNN-ime/` (`spec.md` → `plan.md` → `tasks.md`, zgled `001`) –
         da ga agent uporabi tudi pri naslednjih funkcionalnostih;
       - tabela API-ja (`?status=`) in `allowedStatuses` med podvojenimi enumi – posledica te funkcionalnosti
+    - [ ] sprememba skilla `nova-stran-ali-komponenta` (D4) in razlog: novo pravilo 8 o
+      `react-hooks/set-state-in-effect` – lint je pri F2 zavrnil `setLoading(true)` v `useEffect`,
+      načrt je bil zato popravljen; pravilo prepreči isto napako pri naslednjih komponentah
   - [ ] **osnutek opisa PR-ja pokaži uporabniku in počakaj na potrditev, preden odpreš PR**
   - CI na PR-ju mora biti zelen; merge naredi uporabnik.
 

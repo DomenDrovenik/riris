@@ -42,6 +42,9 @@ Izhodišče je `templates/component-template.jsx`.
    pošiljaj backendu nespremenjene; za prikaz uporabi slovenske oznake. Nove enum vrednosti
    uskladi z `db/init.sql` in backendom.
 7. Datume prikazuj z `toLocaleDateString("sl-SI")`.
+8. Stanja (npr. `loading`, `error`) ne nastavljaj sinhrono na začetku `useEffect` – ESLint
+   (`react-hooks/set-state-in-effect`) to zavrne. Ponastavi ga v upravljalniku dogodka, ki sproži
+   ponovno nalaganje (npr. `onChange` filtra), v učinku pa ga nastavljaj šele po `await`.
 
 ## 4. Testi
 
