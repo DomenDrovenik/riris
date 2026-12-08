@@ -140,13 +140,13 @@ Skill: `nova-stran-ali-komponenta`.
 
 ## 4. Preverjanje in oddaja
 
-- [ ] **V1** Ročni preizkus na lokalni bazi (`docker compose up --build` – s potrditvijo uporabnika):
+- [x] **V1** Ročni preizkus na lokalni bazi (`docker compose up --build` – s potrditvijo uporabnika):
   stranka ustvari zahtevek → admin dodeli → serviser prevzame in reši → admin zapre.
-  - [ ] `GET /api/requests/:id/history` vrne 5 vnosov v pravem vrstnem redu (CTE in
+  - [x] `GET /api/requests/:id/history` vrne 5 vnosov v pravem vrstnem redu (CTE in
     `::request_status` delujeta na pravi bazi)
-  - [ ] prikaz na `/requests/:id` preverjen s Playwright MCP (posnetek zaslona)
-  - [ ] stranka nima dostopa do tujega zahtevka (`404`)
-- [ ] **V2** Ponovno zaženi preverjanja iz B6 in F6 (obvezno pred PR-jem po `AGENTS.md`).
+  - [x] prikaz na `/requests/:id` preverjen s Playwright MCP (posnetek zaslona)
+  - [x] stranka nima dostopa do tujega zahtevka (`404`)
+- [x] **V2** Ponovno zaženi preverjanja iz B6 in F6 (obvezno pred PR-jem po `AGENTS.md`).
 - [ ] **V3** `git push -u origin us-15-zgodovina-zahtevka` in PR (s potrditvijo):
   - repozitorij **`DomenDrovenik/riris`** (fork, ne originalni projekt) – head
     `us-15-zgodovina-zahtevka`, base `main`; pri `gh pr create` podaj `--repo DomenDrovenik/riris
