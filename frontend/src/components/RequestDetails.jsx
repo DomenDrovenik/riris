@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import "../styles/RequestDetails.css";
 import { API_URL } from "../config";
+import RequestHistory from "./RequestHistory";
 
 function RequestDetails() {
   const { id } = useParams();
@@ -16,6 +17,10 @@ function RequestDetails() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(true);
   const [assigning, setAssigning] = useState(false);
+  // Zgodovina ima ločena stanja, da njena napaka ne skrije ostale strani.
+  const [history, setHistory] = useState([]);
+  const [historyLoading, setHistoryLoading] = useState(true);
+  const [historyError, setHistoryError] = useState("");
 
   const canAdminAssign =
     user?.role === "ADMIN" &&
@@ -36,6 +41,37 @@ function RequestDetails() {
     canTechnicianStart ||
     canTechnicianResolve ||
     canAdminClose;
+
+  // Napake ujame sama, zato nikoli ne prekine nalaganja strani.
+  const loadHistory = useCallback(async () => {
+    setHistoryError("");
+
+    try {
+      const token = localStorage.getItem("token");
+
+      const response = await fetch(`${API_URL}/api/requests/${id}/history`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setHistoryError(
+          data.message || "Napaka pri pridobivanju zgodovine zahtevka.",
+        );
+        return;
+      }
+
+      setHistory(data.history);
+    } catch (error) {
+      console.error(error);
+      setHistoryError("Napaka pri povezavi s strežnikom.");
+    } finally {
+      setHistoryLoading(false);
+    }
+  }, [id]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -90,6 +126,8 @@ function RequestDetails() {
           setTechnicianId(String(requestData.request.technician_id));
         }
 
+        await loadHistory();
+
         // Seznam serviserjev potrebuje samo ADMIN
         if (verifiedUser.role === "ADMIN") {
           const techniciansResponse = await fetch(
@@ -121,7 +159,7 @@ function RequestDetails() {
     };
 
     fetchData();
-  }, [id, navigate]);
+  }, [id, navigate, loadHistory]);
 
   const handleAssign = async () => {
     setError("");
@@ -161,6 +199,7 @@ function RequestDetails() {
       setRequest(data.request);
       setSuccess("Zahtevek je bil uspešno dodeljen serviserju.");
       setComment("");
+      loadHistory();
     } catch (error) {
       console.error(error);
       setError("Napaka pri povezavi s strežnikom.");
@@ -206,6 +245,7 @@ function RequestDetails() {
       setRequest(data.request);
       setSuccess("Status zahtevka je bil uspešno spremenjen.");
       setComment("");
+      loadHistory();
     } catch (error) {
       console.error(error);
       setError("Napaka pri povezavi s strežnikom.");
@@ -283,10 +323,11 @@ function RequestDetails() {
             <h3 className="section-title">Zgodovina zahtevka:</h3>
 
             <div className="details-content">
-              <p>
-                Zgodovina zahtevka bo prikazana po implementaciji zgodovine
-                sprememb.
-              </p>
+              <RequestHistory
+                history={history}
+                loading={historyLoading}
+                error={historyError}
+              />
             </div>
           </div>
         </div>

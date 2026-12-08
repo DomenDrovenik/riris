@@ -85,48 +85,48 @@ Skill: `nova-stran-ali-komponenta`.
 
 ### Komponenta `RequestHistory`
 
-- [ ] **F1** Ogrodje predstavitvene komponente s stanji nalaganja, napake in praznega seznama
+- [x] **F1** Ogrodje predstavitvene komponente s stanji nalaganja, napake in praznega seznama
   (plan 4.1; Z12, Z13).
   - Datoteke: `frontend/src/components/RequestHistory.jsx` (nova),
     `frontend/src/styles/RequestHistory.css` (nova)
   - Testi – `frontend/src/test/RequestHistory.test.jsx` (nova):
-    - [ ] `loading` → »Nalaganje zgodovine...«
-    - [ ] `error` → prikaže podano sporočilo
-    - [ ] prazen seznam → »Ni zapisov v zgodovini.«
+    - [x] `loading` → »Nalaganje zgodovine...«
+    - [x] `error` → prikaže podano sporočilo
+    - [x] prazen seznam → »Ni zapisov v zgodovini.«
 
-- [ ] **F2** Prikaz vnosov: `<ol>` / `<li>`, datum `toLocaleString("sl-SI")`, uporabnik z oznako
+- [x] **F2** Prikaz vnosov: `<ol>` / `<li>`, datum `toLocaleString("sl-SI")`, uporabnik z oznako
   vloge (`roleLabels`), status po treh različicah, komentar (plan 4.1; Z10, Z11).
   - Datoteke: `RequestHistory.jsx`, `RequestHistory.css`
   - Testi – `RequestHistory.test.jsx`:
-    - [ ] vnosi v podanem vrstnem redu (`getAllByRole("listitem")`), z uporabnikom in vlogo
-    - [ ] prehod prikaže `ASSIGNED → IN_PROGRESS`, ustvarjanje samo `NEW`
-    - [ ] starejši vnos brez statusov prikaže komentar in nikjer besedila `null`
-    - [ ] komentar je prikazan ob ustreznem vnosu
+    - [x] vnosi v podanem vrstnem redu (`getAllByRole("listitem")`), z uporabnikom in vlogo
+    - [x] prehod prikaže `ASSIGNED → IN_PROGRESS`, ustvarjanje samo `NEW`
+    - [x] starejši vnos brez statusov prikaže komentar in nikjer besedila `null`
+    - [x] komentar je prikazan ob ustreznem vnosu
 
 ### Integracija v `RequestDetails`
 
-- [ ] **F3** Stanja `history` / `historyLoading` / `historyError`, funkcija `loadHistory`
+- [x] **F3** Stanja `history` / `historyLoading` / `historyError`, funkcija `loadHistory`
   (`useCallback`, `[id]`), klic v `fetchData` po `setRequest` in pred serviserji; začasno besedilo
   zamenjaj z `<RequestHistory ... />` (plan 4.2, točke 1–3 in 5; Z10).
   - Datoteke: `frontend/src/components/RequestDetails.jsx`
   - Testi – `frontend/src/test/RequestDetails.test.jsx` (nova):
-    - [ ] naloži podrobnosti in zgodovino (`me` → zahtevek → zgodovina) in prikaže vnose
-    - [ ] klic gre na `.../api/requests/10/history` z `Authorization: Bearer <žeton>`
+    - [x] naloži podrobnosti in zgodovino (`me` → zahtevek → zgodovina) in prikaže vnose
+    - [x] klic gre na `.../api/requests/10/history` z `Authorization: Bearer <žeton>`
 
-- [ ] **F4** Ločena obravnava napake zgodovine (plan 4.2, točka 2; Z13).
+- [x] **F4** Ločena obravnava napake zgodovine (plan 4.2, točka 2; Z13).
   - Datoteke: `RequestDetails.jsx`
   - Testi – `RequestDetails.test.jsx`:
-    - [ ] `/history` vrne napako → sporočilo v razdelku zgodovine, naslov in osnovni podatki
+    - [x] `/history` vrne napako → sporočilo v razdelku zgodovine, naslov in osnovni podatki
       zahtevka so še vedno prikazani
 
-- [ ] **F5** Osvežitev zgodovine po uspešni dodelitvi in spremembi statusa (plan 4.2, točka 4; Z14).
+- [x] **F5** Osvežitev zgodovine po uspešni dodelitvi in spremembi statusa (plan 4.2, točka 4; Z14).
   - Datoteke: `RequestDetails.jsx` (`handleAssign`, `handleStatusChange`)
   - Testi – `RequestDetails.test.jsx`:
-    - [ ] serviser klikne »Prevzemi zahtevek« → po uspešnem `PATCH` ponoven klic `/history` in
+    - [x] serviser klikne »Prevzemi zahtevek« → po uspešnem `PATCH` ponoven klic `/history` in
       prikaz novega vnosa `ASSIGNED → IN_PROGRESS`
 
-- [ ] **F6** Preverjanje frontenda: `cd frontend && npm run lint && npm test && npm run build` – vse zeleno.
-- [ ] **F7** Commit (s potrditvijo): `feat: prikaz zgodovine zahtevka v uporabniškem vmesniku (US-15)`.
+- [x] **F6** Preverjanje frontenda: `cd frontend && npm run lint && npm test && npm run build` – vse zeleno.
+- [x] **F7** Commit (s potrditvijo): `feat: prikaz zgodovine zahtevka v uporabniškem vmesniku (US-15)`.
 
 ## 3. Dokumentacija
 
