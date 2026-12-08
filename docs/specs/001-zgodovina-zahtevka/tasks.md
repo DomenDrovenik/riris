@@ -22,62 +22,62 @@ Skill: `nova-api-tocka`. Vse spremembe kode so v `backend/src/routes/request.js`
 
 ### Beleženje zgodovine
 
-- [ ] **B1** `POST /api/requests` – vstavljanje zahtevka in vnosa `NULL → NEW` v enem stavku CTE
+- [x] **B1** `POST /api/requests` – vstavljanje zahtevka in vnosa `NULL → NEW` v enem stavku CTE
   (plan 3.1; Z1, Z4).
   - Datoteke: `request.js` (ruta `POST /`)
   - Testi:
-    - [ ] uspešno ustvarjanje: `pool.query` klican **enkrat**, SQL vsebuje
+    - [x] uspešno ustvarjanje: `pool.query` klican **enkrat**, SQL vsebuje
       `INSERT INTO service_history` in `new_request.status`, odgovor `201` z `request`
-    - [ ] obstoječi test »zavrne neveljavno vrsto aparata (400)« še vedno uspe (Z5 – brez klica baze)
+    - [x] obstoječi test »zavrne neveljavno vrsto aparata (400)« še vedno uspe (Z5 – brez klica baze)
 
-- [ ] **B2** `PATCH /api/requests/:id/assign` – CTE `old` / `updated` / `history`, komentar
+- [x] **B2** `PATCH /api/requests/:id/assign` – CTE `old` / `updated` / `history`, komentar
   `comment?.trim() || null`; odstrani ločen `INSERT` za komentar (plan 3.2; Z3, Z4).
   - Datoteke: `request.js` (ruta `PATCH /:id/assign`)
   - Testi:
-    - [ ] dodelitev brez komentarja: SQL 2. klica vsebuje `INSERT INTO service_history`,
+    - [x] dodelitev brez komentarja: SQL 2. klica vsebuje `INSERT INTO service_history`,
       parametri `[technician.id, "10", null, admin.id]`, odgovor `200`
-    - [ ] komentar `"  Nujno  "` se shrani kot `"Nujno"`
-    - [ ] neobstoječ zahtevek (2. klic vrne `rows: []`) → `404`
-    - [ ] obstoječi test »ne dovoli dodelitve uporabniku, ki ni serviser (400)« dopolni s
+    - [x] komentar `"  Nujno  "` se shrani kot `"Nujno"`
+    - [x] neobstoječ zahtevek (2. klic vrne `rows: []`) → `404`
+    - [x] obstoječi test »ne dovoli dodelitve uporabniku, ki ni serviser (400)« dopolni s
       `expect(pool.query).toHaveBeenCalledTimes(1)` (Z5)
 
-- [ ] **B3** `PATCH /api/requests/:id/status` – `UPDATE` in pogojni `INSERT` zamenjaj s CTE
+- [x] **B3** `PATCH /api/requests/:id/status` – `UPDATE` in pogojni `INSERT` zamenjaj s CTE
   `updated` / `history` z `$3::request_status` (plan 3.3; Z2, Z4, Z5).
   - Datoteke: `request.js` (ruta `PATCH /:id/status`)
   - Testi:
-    - [ ] `ASSIGNED → IN_PROGRESS` brez komentarja: SQL vsebuje `INSERT INTO service_history`,
+    - [x] `ASSIGNED → IN_PROGRESS` brez komentarja: SQL vsebuje `INSERT INTO service_history`,
       parametri `["IN_PROGRESS", "10", "ASSIGNED", null, technician.id]`
-    - [ ] nedovoljen prehod (`NEW → RESOLVED`) → `400`, `pool.query` klican enkrat
-    - [ ] serviser na tujem zahtevku → `403`, `pool.query` klican enkrat
-    - [ ] obstoječa testa »zaključni komentar« (400) in »administrator zapre« (200) še vedno uspeta
+    - [x] nedovoljen prehod (`NEW → RESOLVED`) → `400`, `pool.query` klican enkrat
+    - [x] serviser na tujem zahtevku → `403`, `pool.query` klican enkrat
+    - [x] obstoječa testa »zaključni komentar« (400) in »administrator zapre« (200) še vedno uspeta
 
 ### Branje zgodovine
 
-- [ ] **B4** Nova ruta `GET /api/requests/:id/history` – avtentikacija, vloge in preverjanje
+- [x] **B4** Nova ruta `GET /api/requests/:id/history` – avtentikacija, vloge in preverjanje
   dostopa (1. poizvedba); ruta definirana **pred** `GET /:id` (plan 3.4; Z6, Z7).
   - Datoteke: `request.js` (nova ruta)
   - Testi (nov `describe("zgodovina zahtevka", ...)`):
-    - [ ] brez žetona → `401`
-    - [ ] neveljaven žeton (`Bearer neveljaven`) → `401`, baza ni klicana
-    - [ ] stranka: SQL 1. klica vsebuje `AND customer_id = $2`, parametri `["10", customer.id]`
-    - [ ] serviser: SQL 1. klica vsebuje `AND technician_id = $2`
-    - [ ] administrator: parametri 1. klica `["10"]`, brez dodatnega pogoja
-    - [ ] tuj ali neobstoječ zahtevek → `404` s »Servisni zahtevek ne obstaja ali nimate dostopa.«,
+    - [x] brez žetona → `401`
+    - [x] neveljaven žeton (`Bearer neveljaven`) → `401`, baza ni klicana
+    - [x] stranka: SQL 1. klica vsebuje `AND customer_id = $2`, parametri `["10", customer.id]`
+    - [x] serviser: SQL 1. klica vsebuje `AND technician_id = $2`
+    - [x] administrator: parametri 1. klica `["10"]`, brez dodatnega pogoja
+    - [x] tuj ali neobstoječ zahtevek → `404` s »Servisni zahtevek ne obstaja ali nimate dostopa.«,
       `pool.query` klican enkrat
 
-- [ ] **B5** Ista ruta – poizvedba zgodovine z `JOIN users`, razvrščanje in oblika odgovora
+- [x] **B5** Ista ruta – poizvedba zgodovine z `JOIN users`, razvrščanje in oblika odgovora
   (2. poizvedba; plan 3.4; Z8, Z9).
   - Datoteke: `request.js`
   - Testi:
-    - [ ] `200` z `{ history: [...] }` iz 2. klica; vnos vsebuje `old_status`, `new_status`,
+    - [x] `200` z `{ history: [...] }` iz 2. klica; vnos vsebuje `old_status`, `new_status`,
       `comment`, `created_at`, `user_first_name`, `user_last_name`, `user_role`
-    - [ ] SQL 2. klica vsebuje `ORDER BY h.created_at ASC, h.id ASC`
-    - [ ] zahtevek brez vnosov → `200 { history: [] }`
-    - [ ] napaka baze (`mockRejectedValueOnce`) → `500` z
+    - [x] SQL 2. klica vsebuje `ORDER BY h.created_at ASC, h.id ASC`
+    - [x] zahtevek brez vnosov → `200 { history: [] }`
+    - [x] napaka baze (`mockRejectedValueOnce`) → `500` z
       »Napaka pri pridobivanju zgodovine servisnega zahtevka.«
 
-- [ ] **B6** Preverjanje backenda: `cd backend && npm run lint && npm test` – vse zeleno.
-- [ ] **B7** Commit (s potrditvijo): `feat: beleženje in API za zgodovino zahtevka (US-15)`.
+- [x] **B6** Preverjanje backenda: `cd backend && npm run lint && npm test` – vse zeleno.
+- [x] **B7** Commit (s potrditvijo): `feat: beleženje in API za zgodovino zahtevka (US-15)`.
 
 ## 2. Frontend
 
