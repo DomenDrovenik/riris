@@ -13,3 +13,6 @@ Thumbs.db
 
 # Claude Code – osebne nastavitve (ne commitaj)
 .claude/settings.local.json
+
+# Playwright MCP – posnetki in izpisi
+.playwright-mcp/
