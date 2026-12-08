@@ -2,7 +2,7 @@
 
 **Uporabniška zgodba:** US-15 (`docs/05-uporabniske-zgodbe.md`)
 **Vloge:** stranka (`CUSTOMER`), serviser (`TECHNICIAN`), administrator (`ADMIN`)
-**Status:** osnutek za pregled
+**Status:** implementirano
 
 ## Uporabniška zgodba
 

@@ -130,13 +130,13 @@ Skill: `nova-stran-ali-komponenta`.
 
 ## 3. Dokumentacija
 
-- [ ] **D1** `AGENTS.md` – štiri zamenjave 1 : 1 iz plana 6.1 (vrstice 46, 59, 70, 73–75).
+- [x] **D1** `AGENTS.md` – štiri zamenjave 1 : 1 iz plana 6.1 (vrstice 46, 59, 70, 73–75).
   - Datoteke: `AGENTS.md`
   - Preverjanje: `wc -l AGENTS.md` vrne točno `150`
-- [ ] **D2** Status implementacije – nastavi **pred** PR-jem, da je del istega PR-ja.
+- [x] **D2** Status implementacije – nastavi **pred** PR-jem, da je del istega PR-ja.
   - Datoteke: `docs/07-pregled-projekta.md` (US-15 označena kot implementirana),
     `docs/specs/001-zgodovina-zahtevka/spec.md` (`**Status:** implementirano`)
-- [ ] **D3** Commit (s potrditvijo): `docs: posodobljena dokumentacija za US-15`.
+- [x] **D3** Commit (s potrditvijo): `docs: posodobljena dokumentacija za US-15`.
 
 ## 4. Preverjanje in oddaja
 

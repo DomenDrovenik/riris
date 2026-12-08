@@ -43,7 +43,7 @@ backend/
 frontend/
   src/App.jsx           React Router poti
   src/pages/            strani (Login, Register, Home, NewRequest)
-  src/components/       komponente (RequestsList, RequestDetails)
+  src/components/       komponente (RequestsList, RequestDetails, RequestHistory)
   src/config.js         API_URL (iz VITE_API_URL)
   src/test/             Vitest testi (*.test.jsx), setup.js, utils.js (mockFetch, jsonResponse)
 db/init.sql             shema baze (enumi, tabele users, service_requests, service_history)
@@ -56,7 +56,7 @@ db/init.sql             shema baze (enumi, tabele users, service_requests, servi
 |---|---|---|
 | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` | javno (`me`: prijavljen) | račun, prijava, trenutni uporabnik |
 | `POST /api/requests` | CUSTOMER | nov zahtevek (vsa polja obvezna) |
-| `GET /api/requests`, `GET /api/requests/:id` | vse vloge | stranka vidi svoje, serviser dodeljene, admin vse |
+| `GET /api/requests`, `.../:id`, `.../:id/history` | vse vloge | stranka svoje, serviser dodeljene, admin vse (sicer 404); zgodovina od najstarejšega |
 | `PATCH /api/requests/:id/assign` | ADMIN | dodeli serviserja → `ASSIGNED` (+ neobvezen komentar) |
 | `PATCH /api/requests/:id/status` | TECHNICIAN, ADMIN | sprememba statusa (+ komentar) |
 | `GET /api/users/technicians` | ADMIN | seznam serviserjev |
@@ -67,12 +67,12 @@ Dovoljeni prehodi (`/status`), vse ostalo vrne 400:
 - ADMIN: `RESOLVED → CLOSED`. Dodelitev (`NEW → ASSIGNED`) gre prek `/assign`
   (backend tam ne preverja trenutnega statusa – to zaenkrat preverja le frontend).
 
-Komentarji se shranijo v `service_history` (ob dodelitvi/spremembi statusa). Pravila veljajo
+Ustvarjanje, dodelitev in vsaka sprememba statusa zapišejo vnos v `service_history`. Pravila veljajo
 na backendu **in** v `RequestDetails.jsx` (prikaz gumbov) – ob spremembi posodobi oboje in teste.
 
-**Podvojeni enumi:** vrste aparatov, statusi in vloge so definirani v `db/init.sql`, v
-`backend/src/routes/request.js` (`allowedApplianceTypes`, prehodi) in v frontendu
-(`NewRequest.jsx`, `RequestDetails.jsx`, `RequestsList.jsx`). Novo vrednost dodaj povsod.
+**Podvojeni enumi:** vrste aparatov, statusi in vloge so v `db/init.sql`, `routes/request.js`
+(`allowedApplianceTypes`, prehodi) in frontendu (`NewRequest.jsx`, `RequestDetails.jsx`,
+`RequestsList.jsx`, `RequestHistory.jsx` – oznake vlog). Novo vrednost dodaj povsod.
 
 ## Dokumentacija – kdaj jo prebrati
 

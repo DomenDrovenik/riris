@@ -3,7 +3,7 @@
 **Specifikacija:** [`spec.md`](spec.md) (zahteve Z1–Z14, sprejemni kriteriji 1–8)
 **Uporabniška zgodba:** US-15
 **Veja:** `us-15-zgodovina-zahtevka`
-**Status:** osnutek za pregled – koda še ni napisana
+**Status:** implementirano
 
 ## 1. Povzetek
 
