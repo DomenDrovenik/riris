@@ -8,10 +8,10 @@ Backend testi uporabljajo mockano bazo (`jest.mock("../src/db")`), frontend test
 
 ## 0. Priprava
 
-- [ ] **P1** Preveri, da si na veji `us-14-filtriranje-po-statusu` (ne na `main`).
-- [ ] **P2** Zaženi obstoječe teste kot izhodišče: `cd backend && npm run lint && npm test`,
+- [x] **P1** Preveri, da si na veji `us-14-filtriranje-po-statusu` (ne na `main`).
+- [x] **P2** Zaženi obstoječe teste kot izhodišče: `cd backend && npm run lint && npm test`,
   `cd frontend && npm run lint && npm test` – vse mora biti zeleno pred začetkom.
-- [ ] **P3** Commit dokumentacije (s potrditvijo uporabnika):
+- [x] **P3** Commit dokumentacije (s potrditvijo uporabnika):
   `docs: dodani specifikacija, načrt in naloge za US-14`.
   - Datoteke: `docs/specs/002-filtriranje-po-statusu/spec.md`, `plan.md`, `tasks.md`
 
@@ -20,35 +20,35 @@ Backend testi uporabljajo mockano bazo (`jest.mock("../src/db")`), frontend test
 Skill: `nova-api-tocka`. Vse spremembe kode so v `backend/src/routes/request.js` (ruta `GET /`),
 vsi testi v `backend/tests/requests.test.js` v novem `describe("filtriranje po statusu", ...)`.
 
-- [ ] **B1** Konstanta `allowedStatuses` ob `allowedApplianceTypes` (plan 3.1).
+- [x] **B1** Konstanta `allowedStatuses` ob `allowedApplianceTypes` (plan 3.1).
   - Datoteke: `request.js`
   - Testi: brez lastnih – pokrita z B2 in B3
 
-- [ ] **B2** Validacija parametra `status` **pred** `try` blokom: prazen niz → brez filtra,
+- [x] **B2** Validacija parametra `status` **pred** `try` blokom: prazen niz → brez filtra,
   vrednost izven `allowedStatuses` → `400 { message: "Neveljaven status." }` (plan 3.2; Z1, Z4, Z5).
   - Datoteke: `request.js`
   - Testi:
-    - [ ] `?status=new` → `400` s »Neveljaven status.«, `pool.query` ni klican
-    - [ ] `?status=UNKNOWN` → `400`, `pool.query` ni klican
-    - [ ] `?status=NEW&status=CLOSED` → `400`, `pool.query` ni klican
-    - [ ] administrator `?status=` → SQL brez `WHERE`, vrednosti `[]` (enako kot brez parametra)
+    - [x] `?status=new` → `400` s »Neveljaven status.«, `pool.query` ni klican
+    - [x] `?status=UNKNOWN` → `400`, `pool.query` ni klican
+    - [x] `?status=NEW&status=CLOSED` → `400`, `pool.query` ni klican
+    - [x] administrator `?status=` → SQL brez `WHERE`, vrednosti `[]` (enako kot brez parametra)
 
-- [ ] **B3** Sestavljanje pogojev WHERE kot seznam (`conditions`, `values`, `$${values.length}`);
+- [x] **B3** Sestavljanje pogojev WHERE kot seznam (`conditions`, `values`, `$${values.length}`);
   dva ločena `query += " WHERE ..."` se odstranita (plan 3.3; Z2, Z3, Z6).
   - Datoteke: `request.js`
   - Testi:
-    - [ ] administrator `?status=NEW` → `200`, SQL vsebuje `WHERE status = $1` in
+    - [x] administrator `?status=NEW` → `200`, SQL vsebuje `WHERE status = $1` in
       `ORDER BY created_at DESC`, vrednosti `["NEW"]`, odgovor vsebuje `requests` iz mocka
-    - [ ] stranka `?status=NEW` → SQL vsebuje `WHERE customer_id = $1 AND status = $2`,
+    - [x] stranka `?status=NEW` → SQL vsebuje `WHERE customer_id = $1 AND status = $2`,
       vrednosti `[customer.id, "NEW"]`
-    - [ ] serviser `?status=IN_PROGRESS` → SQL vsebuje `WHERE technician_id = $1 AND status = $2`,
+    - [x] serviser `?status=IN_PROGRESS` → SQL vsebuje `WHERE technician_id = $1 AND status = $2`,
       vrednosti `[technician.id, "IN_PROGRESS"]`
-    - [ ] administrator brez parametra → SQL ne vsebuje `WHERE`, vrednosti `[]`
-    - [ ] `?status=CLOSED` → SQL ne vsebuje niza `CLOSED` (vrednost samo v parametrih)
-    - [ ] prazen rezultat (`rows: []`) → `200 { requests: [] }`
-    - [ ] obstoječi test »stranka dobi samo svoje zahtevke« uspe brez sprememb
+    - [x] administrator brez parametra → SQL ne vsebuje `WHERE`, vrednosti `[]`
+    - [x] `?status=CLOSED` → SQL ne vsebuje niza `CLOSED` (vrednost samo v parametrih)
+    - [x] prazen rezultat (`rows: []`) → `200 { requests: [] }`
+    - [x] obstoječi test »stranka dobi samo svoje zahtevke« uspe brez sprememb
 
-- [ ] **B4** Preverjanje backenda: `cd backend && npm run lint && npm test` – vse zeleno.
+- [x] **B4** Preverjanje backenda: `cd backend && npm run lint && npm test` – vse zeleno.
 - [ ] **B5** Commit (s potrditvijo): `feat: filtriranje zahtevkov po statusu v API-ju (US-14)`.
 
 ## 2. Frontend

@@ -11,6 +11,9 @@ const allowedApplianceTypes = [
   "FREEZER",
 ];
 
+// Usklajeno z enumom request_status v db/init.sql.
+const allowedStatuses = ["NEW", "ASSIGNED", "IN_PROGRESS", "RESOLVED", "CLOSED"];
+
 const router = express.Router();
 
 router.post(
@@ -88,6 +91,16 @@ router.get(
   authenticateToken,
   authorizeRoles("CUSTOMER", "TECHNICIAN", "ADMIN"),
   async (req, res) => {
+    // Prazen ?status= pomeni brez filtra; ponovljen parameter (seznam) ni dovoljen.
+    const { status } = req.query;
+    const statusFilter = status === "" ? undefined : status;
+
+    if (statusFilter !== undefined && !allowedStatuses.includes(statusFilter)) {
+      return res.status(400).json({
+        message: "Neveljaven status.",
+      });
+    }
+
     try {
       let query = `
         SELECT
@@ -105,16 +118,27 @@ router.get(
         FROM service_requests
       `;
 
-      let values = [];
+      // V SQL se lepijo samo oznake parametrov ($1, $2), vrednosti gredo v values.
+      const conditions = [];
+      const values = [];
 
       if (req.user.role === "CUSTOMER") {
-        query += " WHERE customer_id = $1";
-        values = [req.user.id];
+        values.push(req.user.id);
+        conditions.push(`customer_id = $${values.length}`);
       }
 
       if (req.user.role === "TECHNICIAN") {
-        query += " WHERE technician_id = $1";
-        values = [req.user.id];
+        values.push(req.user.id);
+        conditions.push(`technician_id = $${values.length}`);
+      }
+
+      if (statusFilter) {
+        values.push(statusFilter);
+        conditions.push(`status = $${values.length}`);
+      }
+
+      if (conditions.length > 0) {
+        query += ` WHERE ${conditions.join(" AND ")}`;
       }
 
       query += " ORDER BY created_at DESC";

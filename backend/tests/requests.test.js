@@ -311,3 +311,111 @@ describe("zgodovina zahtevka", () => {
     console.error.mockRestore();
   });
 });
+
+describe("filtriranje po statusu", () => {
+  test.each(["new", "UNKNOWN"])(
+    "zavrne neveljaven status %s (400) brez klica baze",
+    async (status) => {
+      const res = await request(app)
+        .get("/api/requests")
+        .query({ status })
+        .set(auth(admin));
+
+      expect(res.status).toBe(400);
+      expect(res.body.message).toBe("Neveljaven status.");
+      expect(pool.query).not.toHaveBeenCalled();
+    },
+  );
+
+  test("zavrne ponovljen parameter status (400) brez klica baze", async () => {
+    const res = await request(app)
+      .get("/api/requests?status=NEW&status=CLOSED")
+      .set(auth(admin));
+
+    expect(res.status).toBe(400);
+    expect(res.body.message).toBe("Neveljaven status.");
+    expect(pool.query).not.toHaveBeenCalled();
+  });
+
+  test("prazen status obravnava kot brez filtra", async () => {
+    pool.query.mockResolvedValueOnce({ rows: [] });
+
+    const res = await request(app)
+      .get("/api/requests?status=")
+      .set(auth(admin));
+
+    expect(res.status).toBe(200);
+    const [sql, values] = pool.query.mock.calls[0];
+    expect(sql).not.toContain("WHERE");
+    expect(values).toEqual([]);
+  });
+
+  test("administrator dobi samo zahtevke z izbranim statusom (200)", async () => {
+    const rows = [{ id: 10, title: "Pečica ne greje", status: "NEW" }];
+    pool.query.mockResolvedValueOnce({ rows });
+
+    const res = await request(app)
+      .get("/api/requests?status=NEW")
+      .set(auth(admin));
+
+    expect(res.status).toBe(200);
+    expect(res.body.requests).toEqual(rows);
+    const [sql, values] = pool.query.mock.calls[0];
+    expect(sql).toContain("WHERE status = $1");
+    expect(sql).toContain("ORDER BY created_at DESC");
+    expect(values).toEqual(["NEW"]);
+  });
+
+  test("stranka s filtrom še vedno dobi samo svoje zahtevke", async () => {
+    pool.query.mockResolvedValueOnce({ rows: [] });
+
+    await request(app).get("/api/requests?status=NEW").set(auth(customer));
+
+    const [sql, values] = pool.query.mock.calls[0];
+    expect(sql).toContain("WHERE customer_id = $1 AND status = $2");
+    expect(values).toEqual([customer.id, "NEW"]);
+  });
+
+  test("serviser s filtrom še vedno dobi samo dodeljene zahtevke", async () => {
+    pool.query.mockResolvedValueOnce({ rows: [] });
+
+    await request(app)
+      .get("/api/requests?status=IN_PROGRESS")
+      .set(auth(technician));
+
+    const [sql, values] = pool.query.mock.calls[0];
+    expect(sql).toContain("WHERE technician_id = $1 AND status = $2");
+    expect(values).toEqual([technician.id, "IN_PROGRESS"]);
+  });
+
+  test("administrator brez filtra dobi vse zahtevke", async () => {
+    pool.query.mockResolvedValueOnce({ rows: [] });
+
+    await request(app).get("/api/requests").set(auth(admin));
+
+    const [sql, values] = pool.query.mock.calls[0];
+    expect(sql).not.toContain("WHERE");
+    expect(values).toEqual([]);
+  });
+
+  test("vrednost statusa gre samo v parametre, ne v SQL", async () => {
+    pool.query.mockResolvedValueOnce({ rows: [] });
+
+    await request(app).get("/api/requests?status=CLOSED").set(auth(admin));
+
+    const [sql, values] = pool.query.mock.calls[0];
+    expect(sql).not.toContain("CLOSED");
+    expect(values).toEqual(["CLOSED"]);
+  });
+
+  test("za status brez zahtevkov vrne prazen seznam (200)", async () => {
+    pool.query.mockResolvedValueOnce({ rows: [] });
+
+    const res = await request(app)
+      .get("/api/requests?status=RESOLVED")
+      .set(auth(admin));
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ requests: [] });
+  });
+});
