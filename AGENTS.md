@@ -28,7 +28,7 @@ npm run dev       # backend: nodemon (potrebuje bazo in .env) | frontend: Vite n
 npm run lint      # ESLint (oba)
 npm test          # backend: Jest + Supertest (db je mockan) | frontend: Vitest + RTL
 npm run build     # samo frontend: dist/ (VITE_API_URL določa URL backenda)
-npm start         # samo backend: produkcijski zagon
+npm start         # samo backend: produkcijski zagon (mcp-server/: npm ci, npm test, glej njegov README)
 ```
 
 ## Struktura projekta
@@ -47,7 +47,7 @@ frontend/
   src/config.js         API_URL (iz VITE_API_URL)
   src/test/             Vitest testi (*.test.jsx), setup.js, utils.js (mockFetch, jsonResponse)
 db/init.sql             shema baze (enumi, tabele users, service_requests, service_history)
-.claude/                settings.json (dovoljenja, hooki), hooks/, skills/
+.claude/                settings.json (dovoljenja, hooki), hooks/, skills/ · mcp-server/ lasten MCP strežnik
 ```
 
 ## API in poslovna pravila
@@ -120,13 +120,13 @@ na backendu **in** v `RequestDetails.jsx` (prikaz gumbov) – ob spremembi posod
 
 Preden commitaš ali odpreš PR, sam zaženi (če kaj ne uspe, popravi; pravil ne izklapljaj):
 - `cd backend && npm run lint && npm test`
-- `cd frontend && npm run lint && npm test && npm run build`
+- `cd frontend && npm run lint && npm test && npm run build`; ob spremembi `mcp-server/` še `cd mcp-server && npm test`
 
 ## MCP strežniki (`.mcp.json`)
 
 - `github` – PR-ji, issue in status CI. Žeton iz okoljske spremenljivke `GITHUB_PERSONAL_ACCESS_TOKEN` (nikoli v repo).
   Ne mergaj PR-jev in ne piši datotek prek API-ja – koda gre na GitHub samo z `git push` na vejo.
-- `playwright` – brskalnik za preverjanje UI na `http://localhost:5173` (po `docker compose up`).
+- `playwright` – brskalnik za UI na `localhost:5173`; `servisdesk` – lasten strežnik (`mcp-server/`) za delo z zahtevki prek API-ja.
 
 ## Varnost: dovoljenja, prepovedi in hooki
 
