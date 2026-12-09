@@ -95,7 +95,8 @@ razširitev za VS Code); navodila v `AGENTS.md` veljajo tudi za druge agente.
 | `.claude/skills/nova-api-tocka/` | postopek in predloge za novo REST končno točko s testi |
 | `.claude/skills/nova-stran-ali-komponenta/` | postopek in predloge za novo React stran ali komponento s testi |
 | `.claude/skills/nov-adr/` | postopek in skripta za nov oštevilčen ADR v `docs/adr/` |
-| `.mcp.json` | MCP strežnika: GitHub (PR-ji, issue, CI; žeton iz okoljske spremenljivke) in Playwright (preverjanje UI v brskalniku) |
+| `.mcp.json` | MCP strežniki: GitHub (PR-ji, issue, CI; žeton iz okoljske spremenljivke), Playwright (preverjanje UI v brskalniku) in `servisdesk` (lasten strežnik) |
+| `mcp-server/` | lasten MCP strežnik, prek katerega agent uporablja ServisDesk API – glej [`mcp-server/README.md`](./mcp-server/README.md) |
 | `docs/specs/` | specifikacije, načrti in naloge funkcionalnosti, razvitih z agentom |
 | `docs/05-uporabniske-zgodbe.md`, `docs/adr/` | uporabniške zgodbe in arhitekturne odločitve, ki jih agent prebere pred delom |
 
